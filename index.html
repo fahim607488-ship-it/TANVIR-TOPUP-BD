@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Tanvir Topup Zone | Neon Diamond Top‑up</title>
+  <style>
+    /* ----- NEON PROFESSIONAL THEME ----- */
+    :root {
+      --bg-dark: #0b0b0f;
+      --surface-dark: rgba(18, 18, 26, 0.8);
+      --border-glow: rgba(0, 255, 255, 0.25);
+      --neon-cyan: #00f0ff;
+      --neon-blue: #3b82f6;
+      --neon-purple: #a855f7;
+      --neon-gold: #fbbf24;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --glass-bg: rgba(255, 255, 255, 0.04);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --shadow-neon: 0 0 20px rgba(0, 240, 255, 0.3), 0 0 40px rgba(168, 85, 247, 0.2);
+      --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.6);
+      --radius-lg: 30px;
+      --radius-md: 18px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(ellipse at 30% 30%, #1a1a2e 0%, #0b0b18 70%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      position: relative;
+      overflow-x: hidden;
+      color: var(--text-primary);
+    }
+
+    /* Ambient neon grid overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Floating neon orbs */
+    .neon-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-cyan {
+      width: 450px;
+      height: 450px;
+      background: #00f0ff;
+      top: -150px;
+      left: -100px;
+      animation: orbFloat 12s infinite alternate;
+    }
+    .orb-purple {
+      width: 400px;
+      height: 400px;
+      background: #a855f7;
+      bottom: -120px;
+      right: -80px;
+      animation: orbFloat 16s infinite alternate-reverse;
+    }
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -25px) scale(1.15); }
+    }
+
+    /* Main neon card */
+    .neon-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface-dark);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-neon), var(--shadow-card);
+      padding: 2.5rem 2rem 2.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+      animation: cardAppear 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes cardAppear {
+      from { opacity: 0; transform: translateY(45px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Header with neon text */
+    .header {
+      text-align: center;
+    }
+    .logo-glow {
+      font-size: 3.8rem;
+      filter: drop-shadow(0 0 18px #fbbf24) drop-shadow(0 0 8px #f59e0b);
+      animation: logoFloat 4s ease-in-out infinite;
+      display: inline-block;
+    }
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    h1 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #00f0ff, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 10px rgba(0,240,255,0.5));
+    }
+    .subtitle {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+
+    /* Package grid with neon borders */
+    .package-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .pkg-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    }
+    .pkg-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: linear-gradient(135deg, #00f0ff, #a855f7) border-box;
+      -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .pkg-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.15);
+    }
+    .pkg-card.selected {
+      border-color: transparent;
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.4), 0 0 15px rgba(168, 85, 247, 0.5);
+      background: rgba(0, 240, 255, 0.05);
+    }
+    .pkg-card.selected::after {
+      opacity: 1;
+    }
+    .pkg-emoji {
+      font-size: 2rem;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.08);
+      border-radius: 14px;
+      margin-right: 14px;
+      transition: 0.3s;
+    }
+    .pkg-card.selected .pkg-emoji {
+      background: rgba(0, 240, 255, 0.15);
+    }
+    .pkg-info h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+    .pkg-info .desc {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      letter-spacing: 0.3px;
+    }
+    .pkg-price {
+      background: rgba(255,255,255,0.06);
+      padding: 0.5rem 1.3rem;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fbbf24;
+      letter-spacing: -0.3px;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      transition: 0.3s;
+    }
+    .pkg-card.selected .pkg-price {
+      background: rgba(251, 191, 36, 0.15);
+      border-color: #fbbf24;
+      color: #fde047;
+    }
+
+    /* Neon order button */
+    .order-btn {
+      width: 100%;
+      padding: 1.2rem 2rem;
+      background: transparent;
+      border: 2px solid #00f0ff;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #00f0ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.3);
+      background: rgba(0, 240, 255, 0.05);
+      backdrop-filter: blur(10px);
+    }
+    .order-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+    .order-btn:hover::before {
+      left: 100%;
+    }
+    .order-btn:hover {
+      background: rgba(0, 240, 255, 0.1);
+      box-shadow: 0 0 45px rgba(0, 240, 255, 0.6);
+      transform: translateY(-4px);
+      color: #ffffff;
+      border-color: #a855f7;
+    }
+    .order-btn:active {
+      transform: scale(0.96);
+    }
+    .order-btn.disabled {
+      opacity: 0.4;
+      pointer-events: none;
+      filter: grayscale(40%);
+      border-color: #475569;
+      color: #64748b;
+      box-shadow: none;
+      background: rgba(255,255,255,0.02);
+    }
+
+    /* Footer */
+    .footer-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #64748b;
+      letter-spacing: 0.5px;
+    }
+    .footer-note span {
+      color: #fbbf24;
+      font-weight: 600;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      color: #e2e8f0;
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 500;
+      z-index: 200;
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 0 35px rgba(0, 240, 255, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Neon background orbs -->
+  <div class="neon-orb orb-cyan"></div>
+  <div class="neon-orb orb-purple"></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Main neon card -->
+  <div class="neon-card">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo-glow">💎</div>
+      <h1>Tanvir Topup Zone</h1>
+      <p class="subtitle">⚡ neon diamond delivery ⚡</p>
+    </div>
+
+    <!-- Package grid -->
+    <div class="package-grid" id="packageGrid"></div>
+
+    <!-- Order button -->
+    <button class="order-btn disabled" id="orderButton" disabled>
+      <span>💬</span> Select Package & Order
+    </button>
+
+    <!-- Footer -->
+    <div class="footer-note">
+      📲 <span>01851571945</span> &nbsp;·&nbsp; instant reply 24/7
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // ========== CONFIG ==========
+      const WA_NUMBER = '8801851571945';
+      const BRAND = 'Tanvir Topup Zone';
+
+      const PACKAGES = [
+        { id: 'd100', emoji: '💠', amount: '100', label: '100 Diamonds', sub: 'Starter', price: '৳75' },
+        { id: 'd310', emoji: '🔷', amount: '310', label: '310 Diamonds', sub: 'Popular', price: '৳260' },
+        { id: 'd520', emoji: '💎', amount: '520', label: '520 Diamonds', sub: 'Value', price: '৳370' },
+        { id: 'd1060', emoji: '👑', amount: '1060', label: '1060 Diamonds', sub: 'Pro', price: '৳760' },
+        { id: 'd2180', emoji: '🌟', amount: '2180', label: '2180 Diamonds', sub: 'Mega', price: '৳1760' },
+        { id: 'd5600', emoji: '🏆', amount: '5600', label: '5600 Diamonds', sub: 'Ultimate', price: '৳4560' }
+      ];
+
+      let selectedId = null;
+
+      const grid = document.getElementById('packageGrid');
+      const orderBtn = document.getElementById('orderButton');
+      const toast = document.getElementById('toast');
+
+      function render() {
+        grid.innerHTML = PACKAGES.map(p => `
+          <div class="pkg-card" data-id="${p.id}" tabindex="0" role="button">
+            <div style="display:flex; align-items:center;">
+              <div class="pkg-emoji">${p.emoji}</div>
+              <div class="pkg-info">
+                <h3>${p.label}</h3>
+                <p class="desc">${p.sub} pack</p>
+              </div>
+            </div>
+            <div class="pkg-price">${p.price}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.pkg-card').forEach(card => {
+          card.addEventListener('click', () => select(card.dataset.id));
+          card.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(card.dataset.id); }
+          });
+        });
+      }
+
+      function select(id) {
+        document.querySelectorAll('.pkg-card').forEach(c => c.classList.remove('selected'));
+        const target = document.querySelector(`.pkg-card[data-id="${id}"]`);
+        if (target) {
+          target.classList.add('selected');
+          selectedId = id;
+          target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else {
+          selectedId = null;
+        }
+        updateButton();
+        showToast('✅ Package selected!');
+      }
+
+      function updateButton() {
+        if (selectedId) {
+          const p = PACKAGES.find(x => x.id === selectedId);
+          orderBtn.classList.remove('disabled');
+          orderBtn.disabled = false;
+          orderBtn.innerHTML = `💬 Order ${p.label} on WhatsApp`;
+        } else {
+          orderBtn.classList.add('disabled');
+          orderBtn.disabled = true;
+          orderBtn.innerHTML = `💬 Select Package & Order`;
+        }
+      }
+
+      orderBtn.addEventListener('click', () => {
+        if (!selectedId) return;
+        const pkg = PACKAGES.find(p => p.id === selectedId);
+        const msg = encodeURIComponent(
+          `Hi ${BRAND}! 👋💎\n\n` +
+          `Ami *${pkg.amount} Diamond* nibo 💠✨\n` +
+          `Package: ${pkg.label} — ${pkg.price}\n\n` +
+          `Please confirm my order. 🙏😊`
+        );
+        const url = `https://wa.me/${WA_NUMBER}?text=${msg}`;
+        orderBtn.style.transform = 'scale(0.95)';
+        setTimeout(() => orderBtn.style.transform = '', 150);
+        window.open(url, '_blank', 'noopener,noreferrer');
+        showToast('🚀 Opening WhatsApp... Thank you! 💎');
+      });
+
+      function showToast(msg) {
+        clearTimeout(window.toastTimer);
+        toast.textContent = msg;
+        toast.classList.add('show');
+        window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+      }
+
+      render();
+      updateButton();
+
+      // Subtle hint glow on first card
+      setTimeout(() => {
+        const first = document.querySelector('.pkg-card');
+        if (first && !selectedId) {
+          first.style.boxShadow = '0 0 25px rgba(0,240,255,0.3)';
+          setTimeout(() => { if (!selectedId) first.style.boxShadow = ''; }, 2000);
+        }
+      }, 700);
+    })();
+  </script>
+</body>
+</html>
